@@ -1,4 +1,5 @@
 const fs=require('fs');
+const IN=process.env.MAKEFUN_INPUT_DIR||'/input',OUT=process.env.MAKEFUN_OUTPUT_DIR||'/output';
 function L(a,c){
   const n=a.length,k=c.length,z=[0];
   for(let i=0;i<n;i++)z.push(z[i]+(a[i]===0));
@@ -70,7 +71,7 @@ function search(g,R,C,W,H){
 }
 for(let t=1;t<=10;t++){
   const id='i00'+t;
-  const ls=fs.readFileSync('/input/'+id+'/puzzle.txt','utf8').trim().split('\n');
+  const ls=fs.readFileSync(IN+'/'+id+'/puzzle.txt','utf8').trim().split('\n');
   const p=ls[0].trim().split(/\s+/);
   const W=+p[0],H=+p[1];
   const R=[],C=[];
@@ -79,8 +80,8 @@ for(let t=1;t<=10;t++){
   const g=[];
   for(let r=0;r<H;r++){const a=new Int8Array(W);a.fill(-1);g.push(a);}
   const s=search(g,R,C,W,H);
-  fs.mkdirSync('/output/'+id,{recursive:true});
+  fs.mkdirSync(OUT+'/'+id,{recursive:true});
   let out='';
   for(let r=0;r<H;r++){let row='';for(let c=0;c<W;c++)row+=s[r][c]?'#':'.';out+=row+'\n';}
-  fs.writeFileSync('/output/'+id+'/solution.txt',out);
+  fs.writeFileSync(OUT+'/'+id+'/solution.txt',out);
 }
